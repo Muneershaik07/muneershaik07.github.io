@@ -327,6 +327,26 @@ ul.ticks i{color:var(--terra);font-size:20px;line-height:24px;flex:none}
 .skill:hover i{transform:rotate(-8deg) scale(1.08)}
 .skill h3{margin-top:24px;margin-bottom:8px}
 .edu{grid-template-columns:1fr 1fr}
+.charts-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:64px;margin-bottom:24px}
+.charts{grid-template-columns:repeat(3,1fr)}
+.chart{padding:24px}
+.chart h3{margin-top:24px}
+.viz{display:block;width:100%;height:auto;border-radius:12px;background:var(--sand);padding:8px}
+.viz .axis line,.viz .axis circle{stroke:var(--linen);stroke-width:1.5;fill:none}
+.viz .axis .g{stroke-dasharray:3 4}
+.viz .trend{stroke:var(--terra);stroke-width:2;stroke-dasharray:5 5;opacity:0;transition:opacity .8s var(--ease) .9s}
+.viz .dot{fill:var(--clay);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s var(--ease)}
+.viz .dot.hot{fill:var(--orange)}
+.viz .wedge{transform-origin:120px 70px;transform:scale(0) rotate(-40deg);transition:transform .9s var(--ease);stroke:#FFFFFF;stroke-width:1.5}
+.viz .w-teal{fill:var(--clay)} .viz .w-green{fill:var(--terra)} .viz .w-orange{fill:var(--orange)} .viz .w-navy{fill:var(--ink)}
+.viz .hub{fill:#FFFFFF}
+.viz .layer{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1s var(--ease)}
+.viz .a-teal{fill:#3A9D91} .viz .a-teal-t{fill:#6CC0B5} .viz .a-teal-s{fill:#2C7A70}
+.viz .a-green{fill:#217346} .viz .a-green-t{fill:#4E9A6C} .viz .a-green-s{fill:#185A36}
+.in .viz .dot,.in .viz .wedge{transform:none}
+.in .viz .layer{transform:none}
+.in .viz .trend{opacity:1}
+.chart:hover .viz .dot.hot{transform:scale(1.35)}
 .xl{width:100%;border-collapse:collapse;margin-top:16px}
 .xl th{font-family:var(--mono);font-size:12px;line-height:16px;font-weight:400;color:var(--clay);background:var(--cream);border:1px solid var(--linen);padding:4px 8px;text-align:left}
 .xl td{border:1px solid var(--linen);padding:12px;vertical-align:top;transition:background-color .3s var(--ease)}
@@ -389,6 +409,8 @@ footer a:hover{color:var(--terra)}
   .reveal-text{font-size:30px;line-height:36px}
   .heading-2{font-size:36px;line-height:40px}
   .skills{grid-template-columns:1fr}
+  .charts{grid-template-columns:1fr}
+  .charts-head{margin-top:48px}
   .card{padding:24px}
   .stats{grid-template-columns:repeat(3,1fr);gap:8px}
   .kcard{padding:12px}
@@ -403,6 +425,8 @@ footer a:hover{color:var(--terra)}
 @media (prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;animation:none!important}
   .line>span,.fade-up,.bars span,.rise,.stagger>*,.shot{transform:none!important;transition:opacity .3s linear!important}
+  .viz .dot,.viz .wedge,.viz .layer{transform:none!important}
+  .viz .trend{opacity:1!important}
   .reveal-text .w{color:var(--ink);transition:none}
   .flow-sticky,.pq-sticky{position:static;height:auto}
   .flow-track{flex-wrap:wrap;transform:none!important}
@@ -449,7 +473,7 @@ footer a:hover{color:var(--terra)}
         <span class="line" aria-hidden="true"><span class="scr">built on clean data</span></span>
         <span class="line" aria-hidden="true"><span class="scr accent">and checked numbers.</span></span>
       </h1>
-      <p class="lead body-3 muted fade-up d1">I'm Shaik Muneer, an entry level Data and Power BI Analyst from Guntur. I spent seven months at Brizitrix taking raw data through Power Query, DAX and SQL into KPI dashboards, and validating the figures against source data.</p>
+      <p class="lead body-3 muted fade-up d1">I'm Shaik Muneer, an entry level Data and Power BI Analyst from Guntur. I spent eight months at Brizitrix taking raw data through Power Query, DAX and SQL into KPI dashboards, and validating the figures against source data.</p>
       <div class="ctas fade-up d2">
         <a class="btn btn-primary button-md magnet" href="assets/Shaik_Muneer_Resume.pdf" download><i class="ph ph-download-simple" aria-hidden="true"></i>Download resume</a>
         <a class="btn btn-ghost button-md magnet" href="#clean">Watch data get cleaned</a>
@@ -460,7 +484,7 @@ footer a:hover{color:var(--terra)}
         <a class="icon-link magnet" data-gh href="#" target="_blank" rel="noopener" aria-label="GitHub" hidden><i class="ph ph-github-logo" aria-hidden="true"></i></a>
       </div>
       <div class="stats fade-up d3">
-        <div class="kcard"><b data-count="7">7</b><span class="caption-5 muted">months as a Power BI Analyst Intern</span>
+        <div class="kcard"><b data-count="8">8</b><span class="caption-5 muted">months as a Power BI Analyst Intern</span>
           <svg class="spark" viewBox="0 0 48 20" aria-hidden="true"><polyline points="2,16 12,12 22,14 32,7 46,3"/></svg></div>
         <div class="kcard"><b data-count="6">6</b><span class="caption-5 muted">core tools on my resume</span>
           <svg class="spark" viewBox="0 0 48 20" aria-hidden="true"><polyline points="2,14 12,15 22,9 32,10 46,4"/></svg></div>
@@ -578,8 +602,8 @@ footer a:hover{color:var(--terra)}
   </div>
   <div class="timeline">
     <div class="tl-side">
-      <span class="big" data-count="7">7</span>
-      <p class="title-4 muted">months at Brizitrix<br>Feb 2026 to Aug 2026</p>
+      <span class="big" data-count="8">8</span>
+      <p class="title-4 muted">months at Brizitrix<br>Feb 2026 to Sep 2026</p>
     </div>
     <article class="card">
       <div class="role-top">
@@ -656,6 +680,16 @@ footer a:hover{color:var(--terra)}
     <div class="card skill" data-cat="query"><i class="ph ph-code" aria-hidden="true"></i><h3 class="title-2">Python</h3><p class="body-6 muted">Fundamentals: data types, control flow, functions, collections and basic object oriented programming.</p></div>
     <div class="card skill" data-cat="prep"><i class="ph ph-microsoft-excel-logo" aria-hidden="true"></i><h3 class="title-2">Excel and tools</h3><p class="body-6 muted">Excel, SSMS and GitHub.</p></div>
   </div>
+
+  <div class="charts-head">
+    <h3 class="heading-6">Charts I build</h3>
+    <p class="caption-5 muted">Illustrative data.</p>
+  </div>
+  <div class="grid charts stagger">
+    <div class="card skill chart" data-cat="viz"><svg class="viz" viewBox="0 0 240 140" role="img" aria-label="Scatter plot example"><g class="axis"><line x1="16" y1="122" x2="228" y2="122"/><line x1="16" y1="14" x2="16" y2="122"/><line class="g" x1="16" y1="86" x2="228" y2="86"/><line class="g" x1="16" y1="50" x2="228" y2="50"/></g><line class="trend" x1="20" y1="112" x2="214" y2="30"/><circle class="dot" cx="22" cy="108" r="4" style="transition-delay:0.15s"/><circle class="dot" cx="34" cy="100" r="4" style="transition-delay:0.18s"/><circle class="dot" cx="44" cy="104" r="4" style="transition-delay:0.21s"/><circle class="dot" cx="54" cy="92" r="4" style="transition-delay:0.24s"/><circle class="dot" cx="62" cy="96" r="4" style="transition-delay:0.27s"/><circle class="dot" cx="72" cy="84" r="4" style="transition-delay:0.30s"/><circle class="dot" cx="80" cy="88" r="4" style="transition-delay:0.33s"/><circle class="dot" cx="90" cy="76" r="4" style="transition-delay:0.36s"/><circle class="dot" cx="98" cy="80" r="4" style="transition-delay:0.39s"/><circle class="dot" cx="108" cy="70" r="4" style="transition-delay:0.42s"/><circle class="dot" cx="116" cy="74" r="4" style="transition-delay:0.45s"/><circle class="dot" cx="126" cy="62" r="4" style="transition-delay:0.48s"/><circle class="dot" cx="134" cy="66" r="4" style="transition-delay:0.51s"/><circle class="dot" cx="144" cy="56" r="4" style="transition-delay:0.54s"/><circle class="dot" cx="152" cy="60" r="4" style="transition-delay:0.57s"/><circle class="dot" cx="162" cy="48" r="4" style="transition-delay:0.60s"/><circle class="dot" cx="172" cy="52" r="4" style="transition-delay:0.63s"/><circle class="dot" cx="182" cy="40" r="4" style="transition-delay:0.66s"/><circle class="dot" cx="194" cy="44" r="4" style="transition-delay:0.69s"/><circle class="dot" cx="204" cy="32" r="4" style="transition-delay:0.72s"/><circle class="dot hot" cx="70" cy="52" r="5" style="transition-delay:0.75s"/><circle class="dot hot" cx="150" cy="98" r="5" style="transition-delay:0.78s"/></svg><h3 class="title-2">Scatter plot</h3><p class="body-6 muted">Shows how two measures move together and makes the outliers stand out.</p></div>
+    <div class="card skill chart" data-cat="viz"><svg class="viz" viewBox="0 0 240 140" role="img" aria-label="Circular area chart example"><g class="axis"><circle class="g" cx="120" cy="70" r="22"/><circle class="g" cx="120" cy="70" r="42"/><circle class="g" cx="120" cy="70" r="62"/></g><path class="wedge w-teal" d="M120,70 L121.5,14.0 A56,56 0 0 1 167.7,40.7 Z" style="transition-delay:0.15s"/><path class="wedge w-green" d="M120,70 L155.2,50.9 A40,40 0 0 1 155.2,89.1 Z" style="transition-delay:0.23s"/><path class="wedge w-orange" d="M120,70 L172.9,102.4 A62,62 0 0 1 121.6,132.0 Z" style="transition-delay:0.31s"/><path class="wedge w-navy" d="M120,70 L119.1,104.0 A34,34 0 0 1 91.0,87.8 Z" style="transition-delay:0.39s"/><path class="wedge w-teal" d="M120,70 L77.8,92.9 A48,48 0 0 1 77.8,47.1 Z" style="transition-delay:0.47s"/><path class="wedge w-green" d="M120,70 L96.1,55.4 A28,28 0 0 1 119.3,42.0 Z" style="transition-delay:0.55s"/><circle cx="120" cy="70" r="6" class="hub"/></svg><h3 class="title-2">Circular area chart</h3><p class="body-6 muted">Compares categories by area around a circle, so the largest share reads at a glance.</p></div>
+    <div class="card skill chart" data-cat="viz"><svg class="viz" viewBox="0 0 240 140" role="img" aria-label="3D area chart example"><g class="axis"><line x1="16" y1="118" x2="222" y2="118"/><line x1="16" y1="14" x2="16" y2="118"/><line x1="16" y1="118" x2="44" y2="98"/></g><g class="layer" style="transition-delay:0.15s"><path class="a-teal-t" d="M50.0,40.0 L79.0,14.0 L93.0,4.0 L64.0,30.0 Z"/><path class="a-teal-t" d="M79.0,14.0 L108.0,28.0 L122.0,18.0 L93.0,4.0 Z"/><path class="a-teal-t" d="M108.0,28.0 L137.0,2.0 L151.0,-8.0 L122.0,18.0 Z"/><path class="a-teal-t" d="M137.0,2.0 L166.0,18.0 L180.0,8.0 L151.0,-8.0 Z"/><path class="a-teal-t" d="M166.0,18.0 L195.0,-2.0 L209.0,-12.0 L180.0,8.0 Z"/><path class="a-teal-t" d="M195.0,-2.0 L224.0,8.0 L238.0,-2.0 L209.0,-12.0 Z"/><path class="a-teal-s" d="M224.0,98 L224.0,8.0 L238.0,-2.0 L238.0,88 Z"/><path class="a-teal" d="M50.0,98 L50.0,40.0 L79.0,14.0 L108.0,28.0 L137.0,2.0 L166.0,18.0 L195.0,-2.0 L224.0,8.0 L224.0,98 Z"/></g><g class="layer" style="transition-delay:0.35s"><path class="a-green-t" d="M22.0,88.0 L51.0,70.0 L65.0,60.0 L36.0,78.0 Z"/><path class="a-green-t" d="M51.0,70.0 L80.0,78.0 L94.0,68.0 L65.0,60.0 Z"/><path class="a-green-t" d="M80.0,78.0 L109.0,56.0 L123.0,46.0 L94.0,68.0 Z"/><path class="a-green-t" d="M109.0,56.0 L138.0,66.0 L152.0,56.0 L123.0,46.0 Z"/><path class="a-green-t" d="M138.0,66.0 L167.0,48.0 L181.0,38.0 L152.0,56.0 Z"/><path class="a-green-t" d="M167.0,48.0 L196.0,58.0 L210.0,48.0 L181.0,38.0 Z"/><path class="a-green-s" d="M196.0,118 L196.0,58.0 L210.0,48.0 L210.0,108 Z"/><path class="a-green" d="M22.0,118 L22.0,88.0 L51.0,70.0 L80.0,78.0 L109.0,56.0 L138.0,66.0 L167.0,48.0 L196.0,58.0 L196.0,118 Z"/></g></svg><h3 class="title-2">3D area chart</h3><p class="body-6 muted">Layers trends over time with depth, so each series and the overall shape read together.</p></div>
+  </div>
 </section>
 
 <!-- ================= EDUCATION ================= -->
@@ -682,8 +716,8 @@ footer a:hover{color:var(--terra)}
         <thead><tr><th></th><th>A</th><th>B</th></tr></thead>
         <tbody>
           <tr><td class="rn">1</td><td><p class="title-4">Artificial Intelligence Course</p><p class="body-6 muted">SkillDzire · Certificate ID SDLT-25-13259</p></td><td class="r">Dec 2024 to<br>Apr 2025</td></tr>
-          <tr><td class="rn">2</td><td><p class="title-4">Power BI Workshop</p><p class="body-6 muted">OfficeMaster</p></td><td class="r"></td></tr>
-          <tr><td class="rn">3</td><td><p class="title-4">AI Tools Workshop</p><p class="body-6 muted">be10x</p></td><td class="r"></td></tr>
+          <tr><td class="rn">2</td><td><p class="title-4">Power BI Workshop</p><p class="body-6 muted">OfficeMaster</p></td><td class="r">10 Aug<br>2025</td></tr>
+          <tr><td class="rn">3</td><td><p class="title-4">AI Tools Workshop</p><p class="body-6 muted">be10x</p></td><td class="r">18 Oct<br>2025</td></tr>
         </tbody>
       </table>
     </div>
