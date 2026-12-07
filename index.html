@@ -327,26 +327,21 @@ ul.ticks i{color:var(--terra);font-size:20px;line-height:24px;flex:none}
 .skill:hover i{transform:rotate(-8deg) scale(1.08)}
 .skill h3{margin-top:24px;margin-bottom:8px}
 .edu{grid-template-columns:1fr 1fr}
-.charts-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:64px;margin-bottom:24px}
-.charts{grid-template-columns:repeat(3,1fr)}
-.chart{padding:24px}
-.chart h3{margin-top:24px}
-.viz{display:block;width:100%;height:auto;border-radius:12px;background:var(--sand);padding:8px}
-.viz .axis line,.viz .axis circle{stroke:var(--linen);stroke-width:1.5;fill:none}
-.viz .axis .g{stroke-dasharray:3 4}
-.viz .trend{stroke:var(--terra);stroke-width:2;stroke-dasharray:5 5;opacity:0;transition:opacity .8s var(--ease) .9s}
-.viz .dot{fill:var(--clay);transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .6s var(--ease)}
-.viz .dot.hot{fill:var(--orange)}
-.viz .wedge{transform-origin:120px 70px;transform:scale(0) rotate(-40deg);transition:transform .9s var(--ease);stroke:#FFFFFF;stroke-width:1.5}
-.viz .w-teal{fill:var(--clay)} .viz .w-green{fill:var(--terra)} .viz .w-orange{fill:var(--orange)} .viz .w-navy{fill:var(--ink)}
-.viz .hub{fill:#FFFFFF}
-.viz .layer{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1s var(--ease)}
-.viz .a-teal{fill:#3A9D91} .viz .a-teal-t{fill:#6CC0B5} .viz .a-teal-s{fill:#2C7A70}
-.viz .a-green{fill:#217346} .viz .a-green-t{fill:#4E9A6C} .viz .a-green-s{fill:#185A36}
-.in .viz .dot,.in .viz .wedge{transform:none}
-.in .viz .layer{transform:none}
-.in .viz .trend{opacity:1}
-.chart:hover .viz .dot.hot{transform:scale(1.35)}
+.has-stk{position:relative}
+.stk{position:absolute;z-index:2;display:none;padding:12px;border-radius:16px;background:var(--paper);border:1px solid var(--linen);box-shadow:0 16px 40px rgba(22,58,95,.10);rotate:var(--r,0deg);animation:bob 6s cubic-bezier(.45,0,.55,1) infinite alternate;transition:scale .4s var(--ease),box-shadow .4s var(--ease)}
+.stk:hover{scale:1.08;box-shadow:0 24px 56px rgba(22,58,95,.16)}
+.stk .lbl{display:block;margin-bottom:8px;font-family:var(--mono);font-size:12px;line-height:16px;color:var(--stone);white-space:nowrap}
+.stk svg{display:block}
+.stk .chips{display:flex;gap:4px}
+.stk .chips b{padding:4px 8px;border-radius:8px;border:1px solid var(--linen);font-size:12px;line-height:16px;font-weight:500;color:var(--stone)}
+.stk .chips b.on{background:var(--terra);border-color:var(--terra);color:#FFFFFF}
+.stk-drill{padding-bottom:16px}
+.stk .menu{display:grid;gap:2px;width:136px;padding:4px;border-radius:8px;border:1px solid var(--linen);background:var(--paper)}
+.stk .mi{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border-radius:4px;font-size:12px;line-height:16px;color:var(--stone)}
+.stk .mi.hl{background:var(--sand);color:var(--ink);font-weight:600}
+.stk .sub{position:absolute;left:132px;top:52px;padding:4px 8px;border-radius:8px;background:var(--ink);color:#FFFFFF;font-size:12px;line-height:16px;white-space:nowrap}
+.stk .cur{position:absolute;left:118px;top:70px}
+@media (min-width:1181px){.stk{display:block}}
 .xl{width:100%;border-collapse:collapse;margin-top:16px}
 .xl th{font-family:var(--mono);font-size:12px;line-height:16px;font-weight:400;color:var(--clay);background:var(--cream);border:1px solid var(--linen);padding:4px 8px;text-align:left}
 .xl td{border:1px solid var(--linen);padding:12px;vertical-align:top;transition:background-color .3s var(--ease)}
@@ -409,8 +404,6 @@ footer a:hover{color:var(--terra)}
   .reveal-text{font-size:30px;line-height:36px}
   .heading-2{font-size:36px;line-height:40px}
   .skills{grid-template-columns:1fr}
-  .charts{grid-template-columns:1fr}
-  .charts-head{margin-top:48px}
   .card{padding:24px}
   .stats{grid-template-columns:repeat(3,1fr);gap:8px}
   .kcard{padding:12px}
@@ -425,8 +418,7 @@ footer a:hover{color:var(--terra)}
 @media (prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;animation:none!important}
   .line>span,.fade-up,.bars span,.rise,.stagger>*,.shot{transform:none!important;transition:opacity .3s linear!important}
-  .viz .dot,.viz .wedge,.viz .layer{transform:none!important}
-  .viz .trend{opacity:1!important}
+  .stk{animation:none}
   .reveal-text .w{color:var(--ink);transition:none}
   .flow-sticky,.pq-sticky{position:static;height:auto}
   .flow-track{flex-wrap:wrap;transform:none!important}
@@ -518,7 +510,9 @@ footer a:hover{color:var(--terra)}
   </div>
 </div>
 
-<section class="wrap" aria-label="How I work">
+<section class="wrap has-stk" aria-label="How I work">
+  <div class="stk stk-donut parallax" data-speed="0.02" aria-hidden="true" style="top:96px;right:56px;--r:6deg;animation-delay:0s"><span class="lbl">Donut</span><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="#3A9D91" stroke-width="12" stroke-dasharray="61.6 138.2" stroke-dashoffset="0.0" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="22" fill="none" stroke="#217346" stroke-width="12" stroke-dasharray="39.5 138.2" stroke-dashoffset="-63.6" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="22" fill="none" stroke="#E9A23B" stroke-width="12" stroke-dasharray="31.2 138.2" stroke-dashoffset="-105.1" transform="rotate(-90 32 32)"/></svg></div>
+  <div class="stk stk-pie parallax" data-speed="-0.02" aria-hidden="true" style="bottom:72px;right:136px;--r:-8deg;animation-delay:-2.5s"><span class="lbl">Pie</span><svg width="64" height="64" viewBox="0 0 64 64"><path d="M32,32 L32.0,4.0 A28,28 0 0 1 51.2,52.4 Z" fill="#163A5F" stroke="#FFFFFF" stroke-width="2"/><path d="M32,32 L51.2,52.4 A28,28 0 0 1 9.3,48.5 Z" fill="#3A9D91" stroke="#FFFFFF" stroke-width="2"/><path d="M32,32 L9.3,48.5 A28,28 0 0 1 9.3,15.5 Z" fill="#E9A23B" stroke="#FFFFFF" stroke-width="2"/><path d="M32,32 L9.3,15.5 A28,28 0 0 1 32.0,4.0 Z" fill="#217346" stroke="#FFFFFF" stroke-width="2"/></svg></div>
   <p class="eyebrow caption-3 rise">How I work</p>
   <p class="reveal-text heading-2" id="tagline">A dashboard is only useful if people *trust* it. I clean the data first, model it properly, and *check* the numbers against the source before they reach a report.</p>
 </section>
@@ -578,7 +572,9 @@ footer a:hover{color:var(--terra)}
 </section>
 
 <!-- ================= DAX FORMULA BAR ================= -->
-<section class="wrap rise" id="dax" aria-label="Formulas">
+<section class="wrap has-stk rise" id="dax" aria-label="Formulas">
+  <div class="stk stk-slicer parallax" data-speed="0.02" aria-hidden="true" style="top:56px;left:16px;--r:-5deg;animation-delay:-1s"><span class="lbl">Slicer · Quarter</span><span class="chips"><b>Q1</b><b class="on">Q2</b><b>Q3</b><b>Q4</b></span></div>
+  <div class="stk stk-cond parallax" data-speed="-0.02" aria-hidden="true" style="top:48px;right:16px;--r:4deg;animation-delay:-3s"><span class="lbl">Conditional formatting</span><svg width="106" height="46" viewBox="0 0 106 46"><rect x="0" y="0" width="24" height="14" rx="3" fill="#217346"/><rect x="26" y="0" width="24" height="14" rx="3" fill="#4E9A6C"/><rect x="52" y="0" width="24" height="14" rx="3" fill="#9CCBAE"/><rect x="0" y="16" width="24" height="14" rx="3" fill="#4E9A6C"/><rect x="26" y="16" width="24" height="14" rx="3" fill="#E9A23B"/><rect x="52" y="16" width="24" height="14" rx="3" fill="#9CCBAE"/><rect x="0" y="32" width="24" height="14" rx="3" fill="#9CCBAE"/><rect x="26" y="32" width="24" height="14" rx="3" fill="#F3D29C"/><rect x="52" y="32" width="24" height="14" rx="3" fill="#217346"/><rect x="82" y="3" width="22" height="8" rx="2" fill="#3A9D91"/><rect x="82" y="19" width="14" height="8" rx="2" fill="#3A9D91"/><rect x="82" y="35" width="18" height="8" rx="2" fill="#3A9D91"/></svg></div>
   <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
     <p class="eyebrow caption-3">Step 04 up close</p>
     <h2 class="heading-3">Measures and queries, typed live</h2>
@@ -595,7 +591,9 @@ footer a:hover{color:var(--terra)}
 </section>
 
 <!-- ================= EXPERIENCE ================= -->
-<section class="wrap rise" id="experience">
+<section class="wrap has-stk rise" id="experience">
+  <div class="stk stk-line parallax" data-speed="0.02" aria-hidden="true" style="top:40px;right:232px;--r:-4deg;animation-delay:-2s"><span class="lbl">Line</span><svg width="104" height="56" viewBox="0 0 104 56"><polygon points="6,54 6,44 19,36 32,40 45,26 58,30 71,18 84,22 97,10 97,54" fill="#3A9D91" opacity=".15"/><polyline points="6,44 19,36 32,40 45,26 58,30 71,18 84,22 97,10" fill="none" stroke="#3A9D91" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="44" r="3" fill="#FFFFFF" stroke="#3A9D91" stroke-width="2"/><circle cx="19" cy="36" r="3" fill="#FFFFFF" stroke="#3A9D91" stroke-width="2"/><circle cx="32" cy="40" r="3" fill="#FFFFFF" stroke="#3A9D91" stroke-width="2"/><circle cx="45" cy="26" r="3" fill="#FFFFFF" stroke="#3A9D91" stroke-width="2"/><circle cx="58" cy="30" r="3" fill="#FFFFFF" stroke="#3A9D91" stroke-width="2"/><circle cx="71" cy="18" r="3" fill="#FFFFFF" stroke="#3A9D91" stroke-width="2"/><circle cx="84" cy="22" r="3" fill="#FFFFFF" stroke="#3A9D91" stroke-width="2"/><circle cx="97" cy="10" r="3" fill="#FFFFFF" stroke="#217346" stroke-width="2"/></svg></div>
+  <div class="stk stk-gauge parallax" data-speed="-0.02" aria-hidden="true" style="top:64px;right:56px;--r:6deg;animation-delay:-4s"><span class="lbl">Gauge</span><svg width="88" height="52" viewBox="0 0 88 52"><path d="M14.0,44.0 A30,30 0 0 1 74.0,44.0" fill="none" stroke="#DCE4E0" stroke-width="10" stroke-linecap="round"/><path d="M14.0,44.0 A30,30 0 0 1 61.6,19.7" fill="none" stroke="#217346" stroke-width="10" stroke-linecap="round"/><line x1="44" y1="44" x2="56.9" y2="26.2" stroke="#163A5F" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="44" r="4" fill="#163A5F"/></svg></div>
   <div class="sec-head">
     <p class="eyebrow caption-3">Experience</p>
     <h2 class="heading-3">Where I learned it</h2>
@@ -622,7 +620,9 @@ footer a:hover{color:var(--terra)}
 </section>
 
 <!-- ================= PROJECT ================= -->
-<section class="wrap rise" id="project">
+<section class="wrap has-stk rise" id="project">
+  <div class="stk stk-drill parallax" data-speed="0.02" aria-hidden="true" style="top:24px;right:288px;--r:-3deg;animation-delay:-1.5s"><span class="lbl">Drill through</span><span class="menu"><span class="mi">Copy</span><span class="mi hl">Drill through<i class="ph ph-caret-right"></i></span><span class="mi">Show as table</span></span><span class="sub">Patient details</span><svg class="cur" width="14" height="18" viewBox="0 0 14 18"><path d="M1 1 L1 15 L4.5 11.5 L7 17 L9.5 16 L7 10.5 L12 10.5 Z" fill="#163A5F" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+  <div class="stk stk-area parallax" data-speed="-0.02" aria-hidden="true" style="top:72px;right:48px;--r:5deg;animation-delay:-3.5s"><span class="lbl">3D area</span><svg width="104" height="60" viewBox="0 0 104 60"><path fill="#6CC0B5" d="M16.0,26.0 L31.6,14.0 L39.6,8.0 L24.0,20.0 Z"/><path fill="#6CC0B5" d="M31.6,14.0 L47.2,20.0 L55.2,14.0 L39.6,8.0 Z"/><path fill="#6CC0B5" d="M47.2,20.0 L62.8,6.0 L70.8,0.0 L55.2,14.0 Z"/><path fill="#6CC0B5" d="M62.8,6.0 L78.4,12.0 L86.4,6.0 L70.8,0.0 Z"/><path fill="#6CC0B5" d="M78.4,12.0 L94.0,2.0 L102.0,-4.0 L86.4,6.0 Z"/><path fill="#2C7A70" d="M94.0,50 L94.0,2.0 L102.0,-4.0 L102.0,44 Z"/><path fill="#3A9D91" d="M16.0,50 L16.0,26.0 L31.6,14.0 L47.2,20.0 L62.8,6.0 L78.4,12.0 L94.0,2.0 L94.0,50 Z"/><path fill="#4E9A6C" d="M8.0,44.0 L23.6,34.0 L31.6,28.0 L16.0,38.0 Z"/><path fill="#4E9A6C" d="M23.6,34.0 L39.2,38.0 L47.2,32.0 L31.6,28.0 Z"/><path fill="#4E9A6C" d="M39.2,38.0 L54.8,26.0 L62.8,20.0 L47.2,32.0 Z"/><path fill="#4E9A6C" d="M54.8,26.0 L70.4,32.0 L78.4,26.0 L62.8,20.0 Z"/><path fill="#4E9A6C" d="M70.4,32.0 L86.0,22.0 L94.0,16.0 L78.4,26.0 Z"/><path fill="#185A36" d="M86.0,56 L86.0,22.0 L94.0,16.0 L94.0,50 Z"/><path fill="#217346" d="M8.0,56 L8.0,44.0 L23.6,34.0 L39.2,38.0 L54.8,26.0 L70.4,32.0 L86.0,22.0 L86.0,56 Z"/></svg></div>
   <div class="sec-head">
     <p class="eyebrow caption-3">Project</p>
     <h2 class="heading-3">Healthcare analytics dashboard</h2>
@@ -658,7 +658,9 @@ footer a:hover{color:var(--terra)}
 </section>
 
 <!-- ================= SKILLS ================= -->
-<section class="wrap rise" id="skills">
+<section class="wrap has-stk rise" id="skills">
+  <div class="stk stk-scatter parallax" data-speed="0.02" aria-hidden="true" style="top:20px;right:232px;--r:4deg;animation-delay:-0.5s"><span class="lbl">Scatter</span><svg width="104" height="60" viewBox="0 0 104 60"><line x1="4" y1="56" x2="102" y2="56" stroke="#DCE4E0" stroke-width="1.5"/><line x1="4" y1="4" x2="4" y2="56" stroke="#DCE4E0" stroke-width="1.5"/><line x1="8" y1="52" x2="96" y2="14" stroke="#217346" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="10" cy="50" r="3" fill="#3A9D91"/><circle cx="18" cy="44" r="3" fill="#3A9D91"/><circle cx="26" cy="47" r="3" fill="#3A9D91"/><circle cx="32" cy="38" r="3" fill="#3A9D91"/><circle cx="40" cy="40" r="3" fill="#3A9D91"/><circle cx="48" cy="31" r="3" fill="#3A9D91"/><circle cx="56" cy="34" r="3" fill="#3A9D91"/><circle cx="64" cy="24" r="3" fill="#3A9D91"/><circle cx="72" cy="27" r="3" fill="#3A9D91"/><circle cx="82" cy="17" r="3" fill="#3A9D91"/><circle cx="92" cy="20" r="3" fill="#3A9D91"/><circle cx="30" cy="18" r="3.5" fill="#E9A23B"/><circle cx="76" cy="46" r="3.5" fill="#E9A23B"/></svg></div>
+  <div class="stk stk-funnel parallax" data-speed="-0.02" aria-hidden="true" style="top:48px;right:56px;--r:-6deg;animation-delay:-2.8s"><span class="lbl">Funnel</span><svg width="92" height="60" viewBox="0 0 92 60"><rect x="4" y="4" width="84" height="11" rx="3" fill="#163A5F"/><rect x="14" y="18" width="64" height="11" rx="3" fill="#3A9D91"/><rect x="23" y="32" width="46" height="11" rx="3" fill="#217346"/><rect x="32" y="46" width="28" height="11" rx="3" fill="#E9A23B"/></svg></div>
   <div class="sec-head">
     <p class="eyebrow caption-3">Skills</p>
     <h2 class="heading-3">What I work with</h2>
@@ -681,19 +683,12 @@ footer a:hover{color:var(--terra)}
     <div class="card skill" data-cat="prep"><i class="ph ph-microsoft-excel-logo" aria-hidden="true"></i><h3 class="title-2">Excel and tools</h3><p class="body-6 muted">Excel, SSMS and GitHub.</p></div>
   </div>
 
-  <div class="charts-head">
-    <h3 class="heading-6">Charts I build</h3>
-    <p class="caption-5 muted">Illustrative data.</p>
-  </div>
-  <div class="grid charts stagger">
-    <div class="card skill chart" data-cat="viz"><svg class="viz" viewBox="0 0 240 140" role="img" aria-label="Scatter plot example"><g class="axis"><line x1="16" y1="122" x2="228" y2="122"/><line x1="16" y1="14" x2="16" y2="122"/><line class="g" x1="16" y1="86" x2="228" y2="86"/><line class="g" x1="16" y1="50" x2="228" y2="50"/></g><line class="trend" x1="20" y1="112" x2="214" y2="30"/><circle class="dot" cx="22" cy="108" r="4" style="transition-delay:0.15s"/><circle class="dot" cx="34" cy="100" r="4" style="transition-delay:0.18s"/><circle class="dot" cx="44" cy="104" r="4" style="transition-delay:0.21s"/><circle class="dot" cx="54" cy="92" r="4" style="transition-delay:0.24s"/><circle class="dot" cx="62" cy="96" r="4" style="transition-delay:0.27s"/><circle class="dot" cx="72" cy="84" r="4" style="transition-delay:0.30s"/><circle class="dot" cx="80" cy="88" r="4" style="transition-delay:0.33s"/><circle class="dot" cx="90" cy="76" r="4" style="transition-delay:0.36s"/><circle class="dot" cx="98" cy="80" r="4" style="transition-delay:0.39s"/><circle class="dot" cx="108" cy="70" r="4" style="transition-delay:0.42s"/><circle class="dot" cx="116" cy="74" r="4" style="transition-delay:0.45s"/><circle class="dot" cx="126" cy="62" r="4" style="transition-delay:0.48s"/><circle class="dot" cx="134" cy="66" r="4" style="transition-delay:0.51s"/><circle class="dot" cx="144" cy="56" r="4" style="transition-delay:0.54s"/><circle class="dot" cx="152" cy="60" r="4" style="transition-delay:0.57s"/><circle class="dot" cx="162" cy="48" r="4" style="transition-delay:0.60s"/><circle class="dot" cx="172" cy="52" r="4" style="transition-delay:0.63s"/><circle class="dot" cx="182" cy="40" r="4" style="transition-delay:0.66s"/><circle class="dot" cx="194" cy="44" r="4" style="transition-delay:0.69s"/><circle class="dot" cx="204" cy="32" r="4" style="transition-delay:0.72s"/><circle class="dot hot" cx="70" cy="52" r="5" style="transition-delay:0.75s"/><circle class="dot hot" cx="150" cy="98" r="5" style="transition-delay:0.78s"/></svg><h3 class="title-2">Scatter plot</h3><p class="body-6 muted">Shows how two measures move together and makes the outliers stand out.</p></div>
-    <div class="card skill chart" data-cat="viz"><svg class="viz" viewBox="0 0 240 140" role="img" aria-label="Circular area chart example"><g class="axis"><circle class="g" cx="120" cy="70" r="22"/><circle class="g" cx="120" cy="70" r="42"/><circle class="g" cx="120" cy="70" r="62"/></g><path class="wedge w-teal" d="M120,70 L121.5,14.0 A56,56 0 0 1 167.7,40.7 Z" style="transition-delay:0.15s"/><path class="wedge w-green" d="M120,70 L155.2,50.9 A40,40 0 0 1 155.2,89.1 Z" style="transition-delay:0.23s"/><path class="wedge w-orange" d="M120,70 L172.9,102.4 A62,62 0 0 1 121.6,132.0 Z" style="transition-delay:0.31s"/><path class="wedge w-navy" d="M120,70 L119.1,104.0 A34,34 0 0 1 91.0,87.8 Z" style="transition-delay:0.39s"/><path class="wedge w-teal" d="M120,70 L77.8,92.9 A48,48 0 0 1 77.8,47.1 Z" style="transition-delay:0.47s"/><path class="wedge w-green" d="M120,70 L96.1,55.4 A28,28 0 0 1 119.3,42.0 Z" style="transition-delay:0.55s"/><circle cx="120" cy="70" r="6" class="hub"/></svg><h3 class="title-2">Circular area chart</h3><p class="body-6 muted">Compares categories by area around a circle, so the largest share reads at a glance.</p></div>
-    <div class="card skill chart" data-cat="viz"><svg class="viz" viewBox="0 0 240 140" role="img" aria-label="3D area chart example"><g class="axis"><line x1="16" y1="118" x2="222" y2="118"/><line x1="16" y1="14" x2="16" y2="118"/><line x1="16" y1="118" x2="44" y2="98"/></g><g class="layer" style="transition-delay:0.15s"><path class="a-teal-t" d="M50.0,40.0 L79.0,14.0 L93.0,4.0 L64.0,30.0 Z"/><path class="a-teal-t" d="M79.0,14.0 L108.0,28.0 L122.0,18.0 L93.0,4.0 Z"/><path class="a-teal-t" d="M108.0,28.0 L137.0,2.0 L151.0,-8.0 L122.0,18.0 Z"/><path class="a-teal-t" d="M137.0,2.0 L166.0,18.0 L180.0,8.0 L151.0,-8.0 Z"/><path class="a-teal-t" d="M166.0,18.0 L195.0,-2.0 L209.0,-12.0 L180.0,8.0 Z"/><path class="a-teal-t" d="M195.0,-2.0 L224.0,8.0 L238.0,-2.0 L209.0,-12.0 Z"/><path class="a-teal-s" d="M224.0,98 L224.0,8.0 L238.0,-2.0 L238.0,88 Z"/><path class="a-teal" d="M50.0,98 L50.0,40.0 L79.0,14.0 L108.0,28.0 L137.0,2.0 L166.0,18.0 L195.0,-2.0 L224.0,8.0 L224.0,98 Z"/></g><g class="layer" style="transition-delay:0.35s"><path class="a-green-t" d="M22.0,88.0 L51.0,70.0 L65.0,60.0 L36.0,78.0 Z"/><path class="a-green-t" d="M51.0,70.0 L80.0,78.0 L94.0,68.0 L65.0,60.0 Z"/><path class="a-green-t" d="M80.0,78.0 L109.0,56.0 L123.0,46.0 L94.0,68.0 Z"/><path class="a-green-t" d="M109.0,56.0 L138.0,66.0 L152.0,56.0 L123.0,46.0 Z"/><path class="a-green-t" d="M138.0,66.0 L167.0,48.0 L181.0,38.0 L152.0,56.0 Z"/><path class="a-green-t" d="M167.0,48.0 L196.0,58.0 L210.0,48.0 L181.0,38.0 Z"/><path class="a-green-s" d="M196.0,118 L196.0,58.0 L210.0,48.0 L210.0,108 Z"/><path class="a-green" d="M22.0,118 L22.0,88.0 L51.0,70.0 L80.0,78.0 L109.0,56.0 L138.0,66.0 L167.0,48.0 L196.0,58.0 L196.0,118 Z"/></g></svg><h3 class="title-2">3D area chart</h3><p class="body-6 muted">Layers trends over time with depth, so each series and the overall shape read together.</p></div>
-  </div>
 </section>
 
 <!-- ================= EDUCATION ================= -->
-<section class="wrap rise" id="education">
+<section class="wrap has-stk rise" id="education">
+  <div class="stk stk-tree parallax" data-speed="0.02" aria-hidden="true" style="top:8px;right:224px;--r:-5deg;animation-delay:-1.2s"><span class="lbl">Treemap</span><svg width="94" height="58" viewBox="0 0 94 58"><rect x="0" y="0" width="52" height="58" rx="4" fill="#163A5F"/><rect x="54" y="0" width="40" height="30" rx="4" fill="#3A9D91"/><rect x="54" y="32" width="22" height="26" rx="4" fill="#217346"/><rect x="78" y="32" width="16" height="26" rx="4" fill="#E9A23B"/></svg></div>
+  <div class="stk stk-water parallax" data-speed="-0.02" aria-hidden="true" style="top:28px;right:56px;--r:5deg;animation-delay:-3.2s"><span class="lbl">Waterfall</span><svg width="88" height="58" viewBox="0 0 88 58"><line x1="2" y1="56" x2="86" y2="56" stroke="#DCE4E0" stroke-width="1.5"/><rect x="6" y="20" width="12" height="36" rx="2" fill="#217346"/><rect x="22" y="10" width="12" height="10" rx="2" fill="#217346"/><rect x="38" y="10" width="12" height="8" rx="2" fill="#E9A23B"/><rect x="54" y="4" width="12" height="14" rx="2" fill="#217346"/><rect x="70" y="4" width="12" height="52" rx="2" fill="#163A5F"/><line x1="18" y1="20" x2="22" y2="20" stroke="#DCE4E0" stroke-width="1.5"/><line x1="34" y1="10" x2="38" y2="10" stroke="#DCE4E0" stroke-width="1.5"/><line x1="50" y1="18" x2="54" y2="18" stroke="#DCE4E0" stroke-width="1.5"/><line x1="66" y1="4" x2="70" y2="4" stroke="#DCE4E0" stroke-width="1.5"/></svg></div>
   <div class="sec-head">
     <p class="eyebrow caption-3">Education and certifications</p>
     <h2 class="heading-3">Background</h2>
