@@ -91,7 +91,7 @@ section{padding-top:80px;padding-bottom:80px}
 
 /* ---------- progress + nav ---------- */
 .progress{position:fixed;top:0;left:0;right:0;height:4px;background:var(--terra);transform-origin:0 50%;transform:scaleX(0);z-index:60}
-nav.bar{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:4px;
+nav.bar{white-space:nowrap;position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:4px;
   background:rgba(255,255,255,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--linen);border-radius:16px;transition:transform .5s var(--ease)}
 nav.bar.hide{transform:translate(-50%,-96px)}
 nav.bar a{text-decoration:none;padding:8px 12px;border-radius:12px;color:var(--stone);transition:background-color .3s var(--ease),color .3s var(--ease)}
@@ -236,8 +236,9 @@ main,footer{overflow-x:clip}
 
 /* ---------- Power Query demo (warm light, pinned) ---------- */
 .pq{position:relative;padding:0;background:var(--sand)}
-.pq-sticky{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding-top:96px;padding-bottom:64px}
-.pq-grid{display:grid;grid-template-columns:240px 1fr;gap:24px;margin-top:40px}
+.pq-sticky{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding-top:80px;padding-bottom:40px}
+.pq-grid{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center}
+.pq-side{display:grid;gap:24px;align-content:start}
 .pq-steps{background:var(--paper);border:1px solid var(--linen);border-radius:16px;padding:16px;align-self:start;box-shadow:0 12px 32px rgba(22,58,95,.05)}
 .pq-steps h3{color:var(--stone);margin-bottom:12px}
 .pq-steps ol{list-style:none;display:grid;gap:4px}
@@ -272,7 +273,7 @@ table.pq-t{width:100%;border-collapse:collapse;min-width:620px}
 .pq-t tr.gone{opacity:.35}
 .pq-t tr.gone td{text-decoration:line-through;text-decoration-color:var(--terra)}
 .pq-foot{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;color:var(--stone);background:var(--cream);border-top:1px solid var(--linen)}
-.pq-progress{margin-top:24px;display:flex;gap:8px}
+.pq-progress{margin-top:16px;display:flex;gap:8px}
 .pq-progress span{flex:1;height:4px;border-radius:4px;background:var(--linen);overflow:hidden}
 .pq-progress span i{display:block;height:100%;background:var(--terra);transform-origin:left;transform:scaleX(0);transition:transform .4s var(--ease)}
 
@@ -363,7 +364,7 @@ footer a:hover{color:var(--terra)}
   .skills{grid-template-columns:1fr 1fr}
   .edu{grid-template-columns:1fr}
   .timeline{grid-template-columns:1fr;gap:24px}
-  .pq-grid{grid-template-columns:1fr}
+  .pq-grid{grid-template-columns:1fr;gap:24px}
   .pq-steps ol{grid-template-columns:repeat(3,1fr)}
 }
 @media (max-width:760px){
@@ -521,11 +522,13 @@ footer a:hover{color:var(--terra)}
 <section class="pq" id="clean" aria-label="Power Query cleaning demo">
   <div class="pq-sticky">
     <div class="wrap" style="width:100%">
-      <p class="eyebrow caption-3">Step 02 up close</p>
-      <h2 class="heading-3" style="margin-top:12px">Scroll to clean a messy table</h2>
-      <p class="body-3 muted" style="margin-top:12px;max-width:680px">Each scroll applies the next Power Query step, the same way I prepare data before it reaches a report. Sample data, made up for this demo.</p>
-
       <div class="pq-grid">
+        <div class="pq-side">
+        <div class="pq-intro">
+          <p class="eyebrow caption-3">Step 02 up close</p>
+          <h2 class="heading-3" style="margin-top:12px">Scroll to clean a messy table</h2>
+          <p class="body-6 muted" style="margin-top:12px;max-width:680px">Each scroll applies the next Power Query step, the same way I prepare data before it reaches a report. Sample data, made up for this demo.</p>
+        </div>
         <aside class="pq-steps">
           <h3 class="caption-3">Applied steps</h3>
           <ol id="pq-steps">
@@ -536,6 +539,7 @@ footer a:hover{color:var(--terra)}
             <li><button data-s="4"><i class="ph ph-check-circle"></i>Changed type</button></li>
           </ol>
         </aside>
+        </div>
         <div class="pq-main">
           <div class="pq-fx"><span class="fxl">fx</span><code class="code" id="pq-m"></code></div>
           <div class="pq-table-wrap">
@@ -1000,7 +1004,7 @@ const GITHUB_URL = "https://github.com/Muneershaik07";
   const bar = document.querySelector('.progress');
   const nav = document.querySelector('nav.bar');
   const flow = document.getElementById('workflow'), track = flow.querySelector('.flow-track'), flowBar = flow.querySelector('.flow-bar span');
-  const pq = document.getElementById('clean');
+  const pq = document.getElementById('clean'), pqSticky = pq.querySelector('.pq-sticky');
   const pars = [...document.querySelectorAll('.parallax')];
   const wide = matchMedia('(min-width: 761px)');
   let lastY = scrollY, queued = false;
@@ -1008,8 +1012,10 @@ const GITHUB_URL = "https://github.com/Muneershaik07";
   const sizePinned = () => {
     if (wide.matches && !reduce) {
       flow.style.height = (innerHeight + Math.max(track.scrollWidth - innerWidth, 0)) + 'px';
-      pq.style.height = (innerHeight * 3.2) + 'px';
-    } else { flow.style.height = ''; pq.style.height = ''; }
+      const extra = Math.max(pqSticky.offsetHeight - innerHeight, 0);
+      pqSticky.style.top = (-extra) + 'px';
+      pq.style.height = (innerHeight * 3.2 + extra) + 'px';
+    } else { flow.style.height = ''; pq.style.height = ''; pqSticky.style.top = ''; }
   };
   const paint = () => {
     queued = false;
@@ -1030,10 +1036,11 @@ const GITHUB_URL = "https://github.com/Muneershaik07";
       track.style.transform = `translateX(${(-p * Math.max(track.scrollWidth - innerWidth, 0)).toFixed(1)}px)`;
       flowBar.style.transform = `scaleX(${p})`;
       // Power Query: scroll position picks the applied step
-      const pr = pq.getBoundingClientRect(), pspan = pq.offsetHeight - h;
+      const pr = pq.getBoundingClientRect(), pextra = Math.max(pqSticky.offsetHeight - h, 0), pspan = pq.offsetHeight - h - pextra;
       if (pr.top < h && pr.bottom > 0) {
-        const pp = pspan > 0 ? Math.min(Math.max(-pr.top / pspan, 0), 0.999) : 0;
-        if (!pqManual || pr.top > 0) { pqManual = false; renderPQ(Math.floor(pp * 5)); }
+        const pt = pr.top + pextra;
+        const pp = pspan > 0 ? Math.min(Math.max(-pt / pspan, 0), 0.999) : 0;
+        if (!pqManual || pt > 0) { pqManual = false; renderPQ(Math.floor(pp * 5)); }
       }
     }
   };
